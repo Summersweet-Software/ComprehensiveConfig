@@ -281,6 +281,7 @@ Module
     .. py:attribute:: _holds
         :type: L | R
 
+
 .. py:class:: comprehensiveconfig.spec.ConfigEnum[T](enum_type: Type[T], default_value: T | _NoDefaultValueT = NoDefaultValue, /, *args, by_name=False, **kwargs)
 
     :param Type[T] enum_type: The class of the enum we want to represent in this field.
@@ -300,6 +301,7 @@ Module
 
         A reversed mapping of values and enum variants (instances) in the enumeration type
 
+
 .. py:class:: comprehensiveconfig.spec.ConfigObjectType[T](Protocol)
 
     A protocol that describes exactly what any serializable object must contain.
@@ -312,10 +314,12 @@ Module
 
 .. py:class:: comprehensiveconfig.spec.ConfigObject[T: ConfigObjectType](_type: Type[T], default_value: T | _NoDefaultValueT = NoDefaultValue, /, *args, **kwargs)
 
-    :param Type[T] _type: The class of the enum we want to represent in this field.
+    :param Type[T] _type: The class of the object to be accepted.
     :param T | NoDefaultValue default_value: Default value of our field
 
-    This is a way to use an existing python enum (:py:class:`enum.Enum`) as a validated field.
+    A custom object field allowing you to write arbitrary objects that are supported by the writer you are using.
+    This can also be used for objects that implement writer-specific magic-methods.
+    
 
     .. important::
 
