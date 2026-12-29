@@ -34,6 +34,12 @@ class JsonWriter(configio.ConfigurationWriter):
                 return value.value
             case Path():
                 return str(value)
+            case (
+                spec.Text()
+                | spec.List(inner_type=spec.Text())
+                | spec.Table(_, spec.Text())
+            ):
+                return value
             case str() | int() | float() | bool() | datetime() | dict() | None:
                 return value
             case _:
@@ -53,7 +59,7 @@ class JsonWriter(configio.ConfigurationWriter):
                     raise ValueError("Field has no default value")
 
                 dumped_value = cls.dump_value(node, node._default_value)
-                if isinstance(dumped_value, dict):
+                if isinstance(node, spec.Text) or isinstance(dumped_value, (dict, list)):
                     return json.dumps(dumped_value)
                 return str(dumped_value)
             case _:

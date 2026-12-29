@@ -10,14 +10,15 @@ char_escape_table = {
     "\t": "\\t",
     "\r": "\\r",
     '"': '\\"',
-    "'": "\\'",
+    "\\": "\\\\",
 }
 
 
 def _escape_char(char: str) -> str:
-    char = char_escape_table.get(char, char)
-    if 8 >= ord(char) >= 0 or 10 >= ord(char) >= 31 or ord(char) == 127:
-        return f"\\u{ord(char)}"
+    if char in char_escape_table:
+        return char_escape_table[char]
+    if ord(char) < 32 or ord(char) == 127:
+        return f"\\u{ord(char):04x}"
     return char
 
 
@@ -77,14 +78,25 @@ class TomlWriter(configio.ConfigurationWriter):
                 return "true" if value else "false"
             case int() | float():
                 return str(value)
+            case str() if isinstance(field, spec.LongText):
+                # TOML trims the first newline after the opening delimiter.
+                lines = "\n".join(escape(line) for line in value.split("\n"))
+                return f'"""\n{lines}"""'
             case str():
                 return f'"{escape(value)}"'
             case Path():
                 return f'"{escape(str(value).replace("\\", "/"))}"'
             case list():
-                return f"[{", ".join([str(cls.format_value(field, inner_val)) for inner_val in value])}]"
+                item_field = field.inner_type if isinstance(field, spec.List) else field
+                items = (cls.format_value(item_field, item) for item in value)
+                return f"[{', '.join(items)}]"
             case dict():
-                return f"{{ {", ".join([f"{key} = {cls.format_value(field, inner_val)}" for key, inner_val in value.items()])} }}"
+                item_field = field.value_type if isinstance(field, spec.Table) else field
+                items = (
+                    f"{key} = {cls.format_value(item_field, item)}"
+                    for key, item in value.items()
+                )
+                return f"{{ {', '.join(items)} }}"
             case enum.Enum():
                 return f"{cls.format_value(field, value.value)}"
             case _:

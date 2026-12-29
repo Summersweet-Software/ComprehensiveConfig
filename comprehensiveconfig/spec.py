@@ -679,6 +679,22 @@ class Text(ConfigurationField):
             )
 
 
+class LongText(Text):
+    """A text field that accepts line breaks and uses multiline syntax when available."""
+
+    __slots__ = ()
+
+    def __init__(
+        self,
+        default_value: str | _NoDefaultValueT = NoDefaultValue,
+        /,
+        *args,
+        regex: str = r"(?s).*",
+        **kwargs,
+    ):
+        super().__init__(default_value, *args, regex=regex, **kwargs)
+
+
 class PathField(ConfigurationField):
     """A Folder/file Path that is validated to ensure it is a valid* filepath
     validity does not mean the path exists.
@@ -988,6 +1004,7 @@ __all__ = [
     "Integer",
     "Number",
     "Text",
+    "LongText",
     "Table",
     "TableSpec",
     "List",

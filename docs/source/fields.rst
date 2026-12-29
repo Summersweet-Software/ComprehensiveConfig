@@ -124,6 +124,19 @@ Module
         :type: str
 
 
+.. py:class:: comprehensiveconfig.spec.LongText(*args, regex: str = r"(?s).*", **kwargs)
+
+    Like :py:class:`Text`, but the default pattern accepts line breaks.
+    A custom regular expression still matches the entire value.
+    TOML uses a triple-quoted multiline string. JSON escapes line breaks
+    in an ordinary string.
+
+    .. code-block:: python
+
+        class Message(Section):
+            body = LongText("First line\nSecond line")
+
+
 .. py:class:: comprehensiveconfig.spec.List[T](default_value: list[T] = [], /, inner_type: AnyConfigField | None = None, **kwargs)
 
     :param list[T] default_value: The default value of the field. This always default to an empty list (required for static type checking)
