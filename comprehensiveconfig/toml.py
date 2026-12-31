@@ -15,9 +15,10 @@ char_escape_table = {
 
 
 def _escape_char(char: str) -> str:
-    char = char_escape_table.get(char, char)
+    if char in char_escape_table.keys():
+        return char_escape_table[char]
     if 8 >= ord(char) >= 0 or 10 >= ord(char) >= 31 or ord(char) == 127:
-        return f"\\u{ord(char)}"
+        return f"\\x{ord(char):02x}"
     return char
 
 
