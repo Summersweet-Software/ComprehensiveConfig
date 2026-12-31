@@ -107,11 +107,11 @@ class ConfigSpec(spec.Section, metaclass=_ConfigSpecMeta):
         if file is None:
             raise Exception("No file specified")
 
-        if cls._CREATE_FILE:
+        if cls._CREATE_FILE or create_file:
             exists = os.path.exists(file)
             if not exists:
                 inst = cls()
-                writer.dump(cls._DEFAULT_FILE, inst)
+                writer.dump(file, inst)
                 return inst
 
         return cls(writer.load(file))
