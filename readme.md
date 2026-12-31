@@ -110,3 +110,11 @@ class MyConfig(ConfigSpec, auto_load=False):
 
 config = MyConfig.load("test.toml", TomlWriter, create_file=True) # load and/or create our config file
 ```
+
+---
+
+#### Contribution (AI Not Allowed)
+
+Summersweet Software has made it a goal to limit AI contributions. For the foreseeable future, we will not be accepting any contributions that have been authored by or assisted by AI to directly write code (whether via an agent or via a chatbot). This includes snippets copied from chat bots.
+
+Additionally, your PR must use practices and styles that the project _currently uses_. Straying from these styles or practices, even if better ones exist is outside of the scope of your PR. A PR dedicated to updating styles/practices is preferred. Failures to uphold these practices could result in PR closure. Exceptions can be made if there is an existing, on-going effort to implement style changes throughout the codebase gradually.
