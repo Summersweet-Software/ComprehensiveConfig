@@ -209,6 +209,18 @@ class ConfigSectionMeta(ConfigurationFieldABCMeta):
 
         def _validate_value(self, value: Any, name: str | None = None, /): ...
 
+        @overload
+        def __get__[T](self: type[T], instance: None, owner) -> type[T]: ...
+
+        @overload
+        def __get__[T](self: type[T], instance: "Section", owner) -> T: ...
+
+        def __get__[T](
+            self: type[T], instance: "Section | None", owner
+        ) -> T | type[T]: ...
+
+        def __set__[T](self: type[T], instance: "Section | None", value: T): ...
+
 
 class Section(BaseConfigurationField, metaclass=ConfigSectionMeta):
     """A baseclass for sections to be defined"""
