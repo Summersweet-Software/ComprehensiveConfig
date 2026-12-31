@@ -23,7 +23,7 @@ jobs:
         run: uv python install 3.13
       - name: Build
         run: |
-          uv version --bump patch --bump dev=$RANDOM # random version id
+          uv version --bump dev=$RANDOM # random version id
           uv build
       # Check that basic features work and we didn't miss to include crucial files
       - name: Smoke test (wheel)
