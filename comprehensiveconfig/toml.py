@@ -10,9 +10,9 @@ char_escape_table = {
     "\t": "\\t",
     "\r": "\\r",
     '"': '\\"',
-    "'": "\\'",
     "\f": "\\f",
-    "\x1b": "\\e",
+    # "\x1b": "\\e", # only in toml 1.1, Python does not yet support that.
+    "\\": "\\\\",
 }
 
 
@@ -20,7 +20,7 @@ def _escape_char(char: str) -> str:
     if char in char_escape_table.keys():
         return char_escape_table[char]
     if 31 >= ord(char) >= 0 or ord(char) == 127:
-        return f"\\x{ord(char):02x}"
+        return f"\\u{ord(char):04x}"
     return char
 
 
